@@ -27,9 +27,13 @@ python3 main.py            # writes fridge-3am.png (1024x1024)
 python3 main.py --out out.png
 ```
 
-Python 3 with Pillow (`pip install Pillow`). No network, no external
-assets — every shape, face and prop is drawn in code. The output is
-fully deterministic: the same PNG bytes on every run (fixed geometry,
-fixed palette, fixed seed).
+Python 3 standard library only — no Pillow, no third-party packages, no
+network, no external assets — every shape, face and prop is drawn in code
+by a small software rasterizer (rects, ellipses, polygons, thick lines, a
+tiny bitmap font) with a hand-rolled PNG encoder. The output is fully
+deterministic: the same PNG bytes on every run (fixed geometry, fixed
+palette, fixed seed). The program writes its single PNG into
+`$MAKEFUN_OUTPUT_DIR` when set (the grader runs it from a read-only
+working directory), otherwise into the current directory.
 
 ![The Fridge at 3 A.M.](fridge-3am.png)
